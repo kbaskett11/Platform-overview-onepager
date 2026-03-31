@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SlapFive — Platform Overview</title>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=Merriweather+Sans:wght@300;400;500&family=Poppins:ital,wght@0,500;0,700;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --blue:       #002C5F;
+    --orange:     #F37822;
+    --aqua:       #5EC9C4;
+    --pink:       #E45E9D;
+    --white:      #FFFFFF;
+    --off-white:  #F5F7FA;
+    --light-blue: #E8EEF6;
+    --mid:        #5A6A7E;
+    --rule:       #D8E2EE;
+    --ink:        #0A1929;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--white);
+    font-family: 'Merriweather Sans', sans-serif;
+    color: var(--ink);
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  /* ── HEADER ── */
+  .header {
+    background: var(--blue);
+    padding: 48px 56px 48px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .header-bg-shape {
+    position: absolute;
+    right: -60px;
+    top: -60px;
+    width: 320px;
+    height: 320px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(94,201,196,0.15) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .header-bg-shape2 {
+    position: absolute;
+    right: 120px;
+    bottom: -80px;
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(243,120,34,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .header-inner {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 48px;
+    align-items: center;
+    position: relative;
+    z-index: 1;
+  }
+
+  .logo {
+    font-family: 'Fira Sans', sans-serif;
+    font-weight: 700;
+    font-size: 20px;
+    color: var(--white);
+    opacity: 0.85;
+    margin-bottom: 30px;
+  }
+
+  .logo span { color: var(--orange); }
+
+  .header-eyebrow {
+    font-family: 'Poppins', sans-serif;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--aqua);
+    margin-bottom: 12px;
+  }
+
+  .header-headline {
+    font-family: 'Fira Sans', sans-serif;
+    font-size: 36px;
+    font-weight: 700;
+    line-height: 1.15;
+    color: var(--white);
+    margin-bottom: 16px;
+  }
+
+  .header-headline em {
+    font-style: italic;
+    font-weight: 300;
+    color: var(--aqua);
+  }
+
+  .header-tagline {
+    font-size: 13.5px;
+    font-weight: 300;
+    color: rgba(255,255,255,0.65);
+    line-height: 1.65;
+    max-width: 440px;
+  }
+
+  .header-pill {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 6px;
+    padding: 28px 32px;
+    min-width: 210px;
+    text-align: center;
+  }
+
+  .pill-label {
+    font-family: 'Poppins', sans-serif;
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--aqua);
+    margin-bottom: 16px;
+  }
+
+  .pill-items {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .pill-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-align: left;
+  }
+
+  .pill-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .pill-dot.orange { background: var(--orange); }
+  .pill-dot.aqua   { background: var(--aqua); }
+  .pill-dot.pink   { background: var(--pink); }
+  .pill-dot.white  { background: rgba(255,255,255,0.5); }
+
+  .pill-text {
+    font-size: 12px;
+    color: rgba(255,255,255,0.85);
+    line-height: 1.3;
+  }
+
+  /* ── PROBLEM BANNER ── */
+  .problem-banner {
+    background: var(--ink);
+    padding: 22px 56px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .problem-banner-label {
+    font-family: 'Poppins', sans-serif;
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--orange);
+    white-space: nowrap;
+    padding-right: 20px;
+    border-right: 1px solid rgba(255,255,255,0.15);
+  }
+
+  .problem-banner-text {
+    font-family: 'Fira Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 400;
+    color: rgba(255,255,255,0.8);
+    line-height: 1.5;
+  }
+
+  .problem-banner-text strong {
+    color: var(--white);
+    font-weight: 600;
+  }
+
+  /* ── BODY ── */
+  .body {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .col { padding: 40px 56px; }
+  .col-left { border-right: 1px solid var(--rule); }
+  .col-top  { border-bottom: 1px solid var(--rule); }
+
+  .section-label {
+    font-family: 'Poppins', sans-serif;
+    font-size: 9.5px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--orange);
+    margin-bottom: 10px;
+  }
+
+  .section-heading {
+    font-family: 'Fira Sans', sans-serif;
+    font-size: 19px;
+    font-weight: 600;
+    line-height: 1.3;
+    color: var(--blue);
+    margin-bottom: 22px;
+  }
+
+  .section-heading em {
+    font-style: italic;
+    font-weight: 400;
+    color: var(--mid);
+  }
+
+  /* Capability cards */
+  .cap-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .cap-card {
+    background: var(--off-white);
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    padding: 14px 16px;
+  }
+
+  .cap-card-top {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+
+  .cap-icon {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 11px;
+  }
+
+  .cap-icon.blue   { background: var(--light-blue); color: var(--blue); }
+  .cap-icon.orange { background: #FEF0E6; color: var(--orange); }
+  .cap-icon.aqua   { background: #E6F8F7; color: #3aacab; }
+  .cap-icon.pink   { background: #FCE8F3; color: var(--pink); }
+
+  .cap-title {
+    font-family: 'Fira Sans', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--blue);
+  }
+
+  .cap-desc {
+    font-size: 11px;
+    color: var(--mid);
+    line-height: 1.5;
+  }
+
+  /* Persona table */
+  .persona-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+  }
+
+  .persona-table thead tr {
+    background: var(--blue);
+  }
+
+  .persona-table thead th {
+    font-family: 'Poppins', sans-serif;
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.7);
+    padding: 10px 14px;
+    text-align: left;
+    border-right: 1px solid rgba(255,255,255,0.1);
+  }
+
+  .persona-table thead th:last-child { border-right: none; }
+
+  .persona-table tbody tr {
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .persona-table tbody tr:last-child { border-bottom: none; }
+
+  .persona-table tbody td {
+    padding: 11px 14px;
+    vertical-align: top;
+    border-right: 1px solid var(--rule);
+    color: var(--mid);
+    line-height: 1.45;
+  }
+
+  .persona-table tbody td:last-child { border-right: none; }
+
+  .persona-table tbody td:first-child {
+    font-family: 'Fira Sans', sans-serif;
+    font-weight: 600;
+    color: var(--blue);
+    white-space: nowrap;
+  }
+
+  .persona-table tbody td strong {
+    color: var(--ink);
+    font-weight: 500;
+    display: block;
+    margin-bottom: 2px;
+  }
+
+  /* Proof strip */
+  .proof-strip {
+    grid-column: 1 / -1;
+    background: linear-gradient(90deg, var(--orange) 0%, var(--pink) 100%);
+    padding: 28px 56px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+  }
+
+  .proof-item {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding-right: 24px;
+    border-right: 1px solid rgba(255,255,255,0.25);
+  }
+
+  .proof-item:last-child {
+    border-right: none;
+    padding-right: 0;
+  }
+
+  .proof-num {
+    font-family: 'Poppins', sans-serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1;
+  }
+
+  .proof-desc {
+    font-size: 11px;
+    color: rgba(255,255,255,0.9);
+    line-height: 1.45;
+  }
+
+  .proof-desc strong {
+    color: var(--white);
+    font-weight: 600;
+    display: block;
+  }
+
+  /* Quote callout */
+  .callout {
+    background: var(--off-white);
+    border-left: 3px solid var(--aqua);
+    padding: 15px 18px;
+    border-radius: 0 4px 4px 0;
+    margin-top: 20px;
+  }
+
+  .callout p {
+    font-family: 'Poppins', sans-serif;
+    font-style: italic;
+    font-weight: 300;
+    font-size: 12px;
+    color: var(--ink);
+    line-height: 1.65;
+  }
+
+  .callout cite {
+    display: block;
+    font-family: 'Poppins', sans-serif;
+    font-style: normal;
+    font-size: 10px;
+    font-weight: 500;
+    color: var(--mid);
+    margin-top: 7px;
+  }
+
+  /* Integration list */
+  .int-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .int-item {
+    padding: 9px 0;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .int-item:nth-child(odd) { padding-right: 18px; }
+
+  .int-item:nth-child(even) {
+    padding-left: 18px;
+    border-left: 1px solid var(--rule);
+  }
+
+  .int-label {
+    font-family: 'Fira Sans', sans-serif;
+    font-weight: 600;
+    font-size: 11px;
+    color: var(--blue);
+    margin-bottom: 1px;
+  }
+
+  .int-values {
+    font-size: 11px;
+    color: var(--mid);
+  }
+
+  /* Competitor comparison */
+  .comp-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 11.5px;
+    margin-top: 4px;
+  }
+
+  .comp-table thead tr {
+    border-bottom: 2px solid var(--rule);
+  }
+
+  .comp-table thead th {
+    font-family: 'Poppins', sans-serif;
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--mid);
+    padding: 0 0 8px;
+    text-align: left;
+  }
+
+  .comp-table thead th:not(:first-child) { text-align: center; }
+
+  .comp-table tbody tr {
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .comp-table tbody tr:last-child { border-bottom: none; }
+
+  .comp-table tbody td {
+    padding: 9px 0;
+    color: var(--mid);
+    vertical-align: middle;
+  }
+
+  .comp-table tbody td:first-child {
+    font-weight: 500;
+    color: var(--ink);
+    font-size: 11.5px;
+  }
+
+  .comp-table tbody td:not(:first-child) { text-align: center; }
+
+  .check {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    font-size: 10px;
+    font-weight: 700;
+  }
+
+  .check.yes { background: #E6F8F7; color: #2aaa9e; }
+  .check.no  { background: #FEE8E8; color: #d44; }
+  .check.part { background: #FEF3E6; color: var(--orange); font-size: 12px; }
+
+  /* Footer */
+  .footer {
+    grid-column: 1 / -1;
+    background: var(--blue);
+    padding: 28px 56px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 40px;
+  }
+
+  .footer-text strong {
+    display: block;
+    font-family: 'Fira Sans', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--white);
+    margin-bottom: 6px;
+  }
+
+  .footer-text p {
+    font-size: 12.5px;
+    color: rgba(255,255,255,0.65);
+    line-height: 1.55;
+    max-width: 500px;
+  }
+
+  .footer-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .cta-btn {
+    background: var(--orange);
+    color: var(--white);
+    font-family: 'Poppins', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    padding: 13px 28px;
+    border-radius: 3px;
+    text-decoration: none;
+    white-space: nowrap;
+    text-align: center;
+  }
+
+  .footer-url {
+    font-family: 'Poppins', sans-serif;
+    font-size: 10px;
+    color: rgba(255,255,255,0.4);
+    letter-spacing: 0.5px;
+  }
+
+  /* Utility */
+  .soc-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    background: var(--light-blue);
+    border: 1px solid var(--rule);
+    border-radius: 3px;
+    padding: 6px 12px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 9.5px;
+    font-weight: 500;
+    color: var(--blue);
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+
+  .soc-badge::before {
+    content: '✓';
+    background: var(--blue);
+    color: var(--white);
+    border-radius: 50%;
+    width: 15px;
+    height: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 9px;
+    flex-shrink: 0;
+  }
+</style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="header-bg-shape"></div>
+    <div class="header-bg-shape2"></div>
+    <div class="header-inner">
+      <div>
+        <div class="logo">Slap<span>Five</span></div>
+        <div class="header-eyebrow">Platform Overview</div>
+        <h1 class="header-headline">The AI-powered system of record<br>for <em>Customer Marketing and Advocacy</em></h1>
+        <p class="header-tagline">SlapFive connects your entire customer-facing organization — giving CMA teams the platform to scale advocacy, prove revenue impact, and activate customer voice across every motion.</p>
+      </div>
+      <div class="header-pill">
+        <div class="pill-label">What SlapFive powers</div>
+        <div class="pill-items">
+          <div class="pill-item"><div class="pill-dot orange"></div><span class="pill-text">Reference management</span></div>
+          <div class="pill-item"><div class="pill-dot aqua"></div><span class="pill-text">Advocacy programs at scale</span></div>
+          <div class="pill-item"><div class="pill-dot pink"></div><span class="pill-text">Customer-led growth and referrals</span></div>
+          <div class="pill-item"><div class="pill-dot white"></div><span class="pill-text">Community integration</span></div>
+          <div class="pill-item"><div class="pill-dot orange"></div><span class="pill-text">Revenue influence reporting</span></div>
+          <div class="pill-item"><div class="pill-dot aqua"></div><span class="pill-text">AI-powered content capture</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROBLEM BANNER -->
+  <div class="problem-banner">
+    <div class="problem-banner-label">The challenge</div>
+    <div class="problem-banner-text">
+      Companies know customer advocacy drives growth — but without the right platform, <strong>the motion stays manual, fragmented, and impossible to tie to revenue.</strong> CMA teams are left justifying their budget with anecdotes instead of data.
+    </div>
+  </div>
+
+  <!-- BODY -->
+  <div class="body">
+
+    <!-- TOP LEFT: Platform capabilities -->
+    <div class="col col-left col-top">
+      <div class="section-label">The Platform</div>
+      <h2 class="section-heading">One connected system. <em>Every advocacy motion.</em></h2>
+      <div class="cap-grid">
+        <div class="cap-card">
+          <div class="cap-card-top">
+            <div class="cap-icon blue">◎</div>
+            <div class="cap-title">Advocate CRM</div>
+          </div>
+          <div class="cap-desc">Single system of record for all advocates, activities, preferences, and signals across the customer journey.</div>
+        </div>
+        <div class="cap-card">
+          <div class="cap-card-top">
+            <div class="cap-icon orange">⚡</div>
+            <div class="cap-title">AI Engine</div>
+          </div>
+          <div class="cap-desc">Detects advocates, extracts proof from Gong calls and communities, and triggers the right workflow automatically.</div>
+        </div>
+        <div class="cap-card">
+          <div class="cap-card-top">
+            <div class="cap-icon aqua">↗</div>
+            <div class="cap-title">Reference Management</div>
+          </div>
+          <div class="cap-desc">Sellers request references in Salesforce. SlapFive auto-matches, fulfills, and tracks revenue influence — no CMA team lift required.</div>
+        </div>
+        <div class="cap-card">
+          <div class="cap-card-top">
+            <div class="cap-icon pink">✦</div>
+            <div class="cap-title">Customer Referrals</div>
+          </div>
+          <div class="cap-desc">Modern Referral Boards let customers share their success story — generating warm leads instead of cold intros that burn advocate relationships.</div>
+        </div>
+        <div class="cap-card">
+          <div class="cap-card-top">
+            <div class="cap-icon blue">▣</div>
+            <div class="cap-title">Content Lifecycle</div>
+          </div>
+          <div class="cap-desc">Capture video, audio, and text stories remotely. Manage, publish, and embed customer proof across sales, marketing, and CS.</div>
+        </div>
+        <div class="cap-card">
+          <div class="cap-card-top">
+            <div class="cap-icon orange">◈</div>
+            <div class="cap-title">Revenue Reporting</div>
+          </div>
+          <div class="cap-desc">Dashboards in Salesforce tie every advocacy touchpoint to pipeline and closed-won revenue. Prove program ROI to any exec.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TOP RIGHT: Cross-functional value -->
+    <div class="col col-top">
+      <div class="section-label">Who Benefits</div>
+      <h2 class="section-heading">Built for CMA. <em>Valued across the org.</em></h2>
+      <table class="persona-table">
+        <thead>
+          <tr>
+            <th>Team</th>
+            <th>What they get</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>CMA Team</td>
+            <td><strong>Scale without headcount</strong>Automate reference fulfillment, story capture, and advocate recruitment. Prove ROI to leadership in revenue terms.</td>
+          </tr>
+          <tr>
+            <td>Sales</td>
+            <td><strong>Close faster, win more</strong>Request references directly in Salesforce. Access relevant customer stories and proof in seconds. Surface job-change leads automatically.</td>
+          </tr>
+          <tr>
+            <td>Customer Success</td>
+            <td><strong>Deepen relationships</strong>Nominate advocates, surface health signals, get alerted on job changes. Showcase customer wins to demonstrate CS impact.</td>
+          </tr>
+          <tr>
+            <td>Marketing</td>
+            <td><strong>Fuel every campaign</strong>Capture customer stories at scale. Inject proof into ABM, demand gen, and events. Drive peer reviews on G2, Gartner, and Trustpilot.</td>
+          </tr>
+          <tr>
+            <td>Leadership</td>
+            <td><strong>See revenue impact clearly</strong>Real-time dashboards in Salesforce show win rate lift, pipeline influenced, and deal velocity — in language every exec understands.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="callout">
+        <p>"Deals without references close at 20%. With references, they close at 50% — and our time to close dropped by 90 days."</p>
+        <cite>Brittany Steinke, PayScale — using SlapFive's automated reference solution</cite>
+      </div>
+    </div>
+
+    <!-- PROOF STRIP -->
+    <div class="proof-strip">
+      <div class="proof-item">
+        <div class="proof-num">$1M</div>
+        <div class="proof-desc"><strong>per quarter</strong> in revenue from automated referrals embedded in their community — RingCentral</div>
+      </div>
+      <div class="proof-item">
+        <div class="proof-num">90 days</div>
+        <div class="proof-desc"><strong>faster time to close</strong> using automated references — 2.5x higher close rate on deals with references vs. without — PayScale</div>
+      </div>
+      <div class="proof-item">
+        <div class="proof-num">3–5×</div>
+        <div class="proof-desc"><strong>more advocate participation</strong> and acts of advocacy across SlapFive customers — reviews, references, CABs, referrals</div>
+      </div>
+      <div class="proof-item">
+        <div class="proof-num">20 hrs</div>
+        <div class="proof-desc"><strong>saved per week</strong> on reference request fulfillment — freeing CMA teams for strategy and relationships — RingCentral</div>
+      </div>
+    </div>
+
+    <!-- BOTTOM LEFT: Integrations + Security -->
+    <div class="col col-left">
+      <div class="section-label">Integrations</div>
+      <h2 class="section-heading">Connects to every system <em>your teams already use</em></h2>
+      <div class="int-grid">
+        <div class="int-item"><div class="int-label">CRM</div><div class="int-values">Salesforce · HubSpot · Oracle</div></div>
+        <div class="int-item"><div class="int-label">Community</div><div class="int-values">Higher Logic · Bevy · Gainsight</div></div>
+        <div class="int-item"><div class="int-label">Customer Success</div><div class="int-values">Gainsight · ChurnZero · Totango</div></div>
+        <div class="int-item"><div class="int-label">Revenue Intel</div><div class="int-values">Gong · Outreach · Clari</div></div>
+        <div class="int-item"><div class="int-label">Sales Enablement</div><div class="int-values">Highspot · Seismic · 6Sense</div></div>
+        <div class="int-item"><div class="int-label">VoC / XM</div><div class="int-values">Qualtrics · SurveyMonkey</div></div>
+        <div class="int-item"><div class="int-label">Marketing Automation</div><div class="int-values">Marketo · Eloqua · HubSpot</div></div>
+        <div class="int-item"><div class="int-label">Any System</div><div class="int-values">Open API · Webhooks · Workato</div></div>
+      </div>
+
+      <div style="margin-top: 20px;">
+        <div class="soc-badge">SOC II Certified</div>
+        <p style="font-size: 11.5px; color: var(--mid); line-height: 1.6;">Per-customer secure AI instance — your advocate data never mixes with other customers' data. All-inclusive pricing with no Salesforce license required.</p>
+      </div>
+    </div>
+
+    <!-- BOTTOM RIGHT: Competitive + Buying info -->
+    <div class="col">
+      <div class="section-label">How SlapFive Compares</div>
+      <h2 class="section-heading">The only platform that <em>connects advocacy to revenue</em></h2>
+
+      <table class="comp-table">
+        <thead>
+          <tr>
+            <th>Capability</th>
+            <th>SlapFive</th>
+            <th>Competitors</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>CRM-native revenue attribution</td>
+            <td><span class="check yes">✓</span></td>
+            <td><span class="check no">✗</span></td>
+          </tr>
+          <tr>
+            <td>Salesforce app for sellers</td>
+            <td><span class="check yes">✓</span></td>
+            <td><span class="check no">✗</span></td>
+          </tr>
+          <tr>
+            <td>AI advocate detection from Gong</td>
+            <td><span class="check yes">✓</span></td>
+            <td><span class="check no">✗</span></td>
+          </tr>
+          <tr>
+            <td>Community platform integration</td>
+            <td><span class="check yes">✓</span></td>
+            <td><span class="check part">~</span></td>
+          </tr>
+          <tr>
+            <td>Enterprise workflow automation</td>
+            <td><span class="check yes">✓</span></td>
+            <td><span class="check part">~</span></td>
+          </tr>
+          <tr>
+            <td>Modern referral program (Referral Board)</td>
+            <td><span class="check yes">✓</span></td>
+            <td><span class="check no">✗</span></td>
+          </tr>
+          <tr>
+            <td>All-inclusive pricing (no seat fees)</td>
+            <td><span class="check yes">✓</span></td>
+            <td><span class="check no">✗</span></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="callout" style="margin-top: 20px;">
+        <p>"We went from 14,000 to 40,000 advocates after launch. SlapFive's open API let us bring advocacy, community, education, and Salesforce together in one experience our customers actually use."</p>
+        <cite>Kathryn Verdoni, Genesys — Orchestrators Program</cite>
+      </div>
+    </div>
+
+    <!-- FOOTER -->
+    <div class="footer">
+      <div class="footer-text">
+        <strong>See what SlapFive can do for your program</strong>
+        <p>We work with Customer Marketing and Advocacy teams at mid-market and enterprise B2B companies to stand up programs that generate measurable revenue — with value delivered in the first month.</p>
+      </div>
+      <div class="footer-actions">
+        <a class="cta-btn" href="https://www.slapfive.com">Book a demo</a>
+        <div class="footer-url">slapfive.com</div>
+      </div>
+    </div>
+
+  </div>
+
+</body>
+</html>
